@@ -10,6 +10,7 @@ class TestLogin(TestCase):
     def setUp(self):
         self.factory = RequestFactory()
         self.login_url = reverse('login')
+        self.launch_url = 'https://example.com/launch'
         self.client = Client()
     
     def test_login(self):
@@ -39,7 +40,7 @@ class TestLogin(TestCase):
         # Mock the lti module functions used in the login view
         with patch('flexible_assessment.lti.get_tool_conf') as mock_get_tool_conf, \
                 patch('flexible_assessment.lti.get_launch_data_storage') as mock_get_launch_data_storage, \
-                patch('flexible_assessment.lti.get_launch_url', return_value=reverse('launch')):
+                patch('flexible_assessment.lti.get_launch_url', return_value=self.launch_url):
 
             request = self.factory.get(self.login_url)
 
@@ -47,13 +48,13 @@ class TestLogin(TestCase):
             with patch('flexible_assessment.views.DjangoOIDCLogin') as mock_django_oidc_login:
                 oidc_login_instance = MagicMock()
                 oidc_login_instance.enable_check_cookies.return_value = oidc_login_instance
-                oidc_login_instance.redirect.return_value = HttpResponseRedirect(reverse('launch'))
+                oidc_login_instance.redirect.return_value = HttpResponseRedirect(self.launch_url)
                 mock_django_oidc_login.return_value = oidc_login_instance
 
                 response = login(request)
 
                 self.assertEqual(response.status_code, 302)  # 302 indicates HttpResponseRedirect
-                self.assertTrue(response.url.startswith(reverse('launch')))
+                self.assertTrue(response.url.startswith(self.launch_url))
                 
     
     def test_login_lti_exception(self):
@@ -61,7 +62,7 @@ class TestLogin(TestCase):
         # Mock the lti module functions used in the login view
         with patch('flexible_assessment.lti.get_tool_conf') as mock_get_tool_conf, \
                 patch('flexible_assessment.lti.get_launch_data_storage') as mock_get_launch_data_storage, \
-                patch('flexible_assessment.lti.get_launch_url', return_value=reverse('launch')):
+                patch('flexible_assessment.lti.get_launch_url', return_value=self.launch_url):
 
             request = self.factory.get(self.login_url)
 
@@ -81,7 +82,7 @@ class TestLogin(TestCase):
         # Mock the lti module functions used in the login view
         with patch('flexible_assessment.lti.get_tool_conf') as mock_get_tool_conf, \
                 patch('flexible_assessment.lti.get_launch_data_storage') as mock_get_launch_data_storage, \
-                patch('flexible_assessment.lti.get_launch_url', return_value=reverse('launch')):
+                patch('flexible_assessment.lti.get_launch_url', return_value=self.launch_url):
 
             request = self.factory.get(self.login_url)
 

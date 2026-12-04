@@ -89,7 +89,7 @@ class TestUtils(TestCase):
         existing_user = models.UserProfile.objects.filter(pk=1)
         self.assertTrue(existing_user.exists())
         self.assertEqual(existing_user.get().login_id, "10000001")
-        self.assertEqual(existing_user.get().display_name, "test_student1")
+        self.assertEqual(existing_user.get().display_name, "John Doe")
 
         user = utils.set_user_profile(1, "Some ID", "Some Name")
         self.assertEqual(user.user_id, 1)

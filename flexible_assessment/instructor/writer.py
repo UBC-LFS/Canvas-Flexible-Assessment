@@ -160,7 +160,8 @@ def students_csv(course, students):
                 flex = assessment.default
             values.append(flex)
 
-        comment = student.usercomment_set.get(course=course).comment
+        comment_obj = student.usercomment_set.filter(course=course).first()
+        comment = comment_obj.comment if comment_obj else ""
         # if comment == "":
         #    comment = "no comment entered for " + str(student.display_name)
         values.append(comment)

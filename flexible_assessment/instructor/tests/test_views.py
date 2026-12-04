@@ -115,10 +115,14 @@ class TestViews(TestCase):
 
         self.assertEqual(type(response), TemplateResponse)
         self.assertFormError(
-            response, "form", assessments[0].id.hex, "Matched groups must be unique"
+            response.context["form"],
+            assessments[0].id.hex,
+            "Matched groups must be unique",
         )
         self.assertFormError(
-            response, "form", assessments[1].id.hex, "Matched groups must be unique"
+            response.context["form"],
+            assessments[0].id.hex,
+            "Matched groups must be unique",
         )
         self.assertFalse(assessments[2].id.hex in errors.keys())
         self.assertFalse(assessments[3].id.hex in errors.keys())

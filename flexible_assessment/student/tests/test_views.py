@@ -148,12 +148,12 @@ class TestViews(TestCase):
         from django.conf import settings
 
         # note - may need to change filepath if your log file is different
-        log_file_path = os.path.join(settings.BASE_DIR, "log", "info.log")
+        log_file_path = os.path.join(settings.BASE_DIR, "log", "flexible_assessment.log")
         with open(log_file_path) as f:
             for line in f:
                 pass
             last_line = line
             self.assertTrue(
-                "- Updated comment to 'My\\nMultiline\\nComment' | test_student1"
+                "- Updated comment to 'My\\nMultiline\\nComment' | John Doe"
                 in last_line
             )

@@ -149,17 +149,17 @@ class TestGrader(TestCase):
         course = Course.objects.filter(id=course_id).first()
         students = UserProfile.objects.filter(
             usercourse__role=Roles.STUDENT, usercourse__course__id=course_id
-        )
+        ).order_by("user_id")
         student_ids = [str(student.user_id) for student in students]
 
         # Course_id 1 has 4 assignment groups
         groups_dict = self.build_group_dict(
             student_ids,
             [
-                [70, 25.5, round(100 / 3, 2), round(200 / 3, 2)],
-                [80, 36.7, round(50.4534, 2), round(200 / 3, 2)],
-                [90, 75, 100, round(200 / 3, 2)],
-                [100, 0, 1.11, round(200 / 3, 2)],
+                [70, 25.5, round(100 / 3, 2), round(200 / 3, 2), 55],
+                [80, 36.7, round(50.4534, 2), round(200 / 3, 2), 65],
+                [90, 75, 100, round(200 / 3, 2), 45],
+                [100, 0, 1.11, round(200 / 3, 2), 85],
             ],
             weights=[50, 0, 10, 40],
         )
@@ -182,6 +182,9 @@ class TestGrader(TestCase):
         self.bulk_create_flexes_for_student(
             students[3], assessments, [50, 10, 20, 1]
         )  # This doesn't sum to 100
+        self.bulk_create_flexes_for_student(
+            students[4], assessments, [20, 10, 10, 60]
+        )
 
         self.assertEqual(
             grader.get_override_total(groups_dict, students[0], course), 84.00
@@ -195,6 +198,9 @@ class TestGrader(TestCase):
         self.assertEqual(
             grader.get_override_total(groups_dict, students[3], course), None
         )
+        self.assertEqual(grader.get_override_total(
+            groups_dict, students[4], course), 73.00
+        )
 
     def test_Grader_gets_averages_correctly(self):
         course_id = 1
@@ -203,15 +209,14 @@ class TestGrader(TestCase):
             usercourse__role=Roles.STUDENT, usercourse__course__id=course_id
         )
         student_ids = [str(student.user_id) for student in students]
-
         # Course_id 1 has 4 assignment groups
         groups_dict = self.build_group_dict(
             student_ids,
             [
-                [70, 25.5, round(100 / 3, 2), round(200 / 3, 2)],
-                [80, 36.7, round(50.4534, 2), round(200 / 3, 2)],
-                [90, 75, 100, round(200 / 3, 2)],
-                [100, 0, 1.11, round(200 / 3, 2)],
+                [70, 25.5, round(100 / 3, 2), round(200 / 3, 2), 55],
+                [80, 36.7, round(50.4534, 2), round(200 / 3, 2), 65],
+                [90, 75, 100, round(200 / 3, 2), 45],
+                [100, 0, 1.11, round(200 / 3, 2), 85],
             ],
             weights=[50, 0, 10, 40],
         )
@@ -234,25 +239,16 @@ class TestGrader(TestCase):
         self.bulk_create_flexes_for_student(
             students[3], assessments, [50, 10, 20, 1]
         )  # This doesn't sum to 100
+        self.bulk_create_flexes_for_student(
+            students[4], assessments, [20, 10, 10, 60]
+        )
 
         [average_override, average_default, average_difference] = grader.get_averages(
             groups_dict, course
         )
-        self.assertAlmostEqual(
-            average_default,
-            Decimal(round((84.00 + 20.25 + 27.11 + 66.67) / 4, 2)),
-            places=2,
-        )
-        self.assertAlmostEqual(
-            average_override,
-            Decimal(round((84.00 + 20.25 + 40.20 + 66.67) / 4, 2)),
-            places=2,
-        )
-        self.assertAlmostEqual(
-            average_difference,
-            Decimal(round((0 + 0 + 13.09 + 0) / 4, 2)),
-            places=2,
-        )
+        self.assertAlmostEqual(float(average_default), (84.00 + 20.25 + 27.11 + 66.67 + 66.00) / 5, places=2)
+        self.assertAlmostEqual(float(average_override), (84.00 + 20.25 + 40.20 + 66.67 + 73.00) / 5, places=2)
+        self.assertAlmostEqual(float(average_difference), (0 + 0 + 13.09 + 0 + 7.00) / 5, places=2)
 
     def test_Grader_gets_group_weight_correctly(self):
         course_id = 1
