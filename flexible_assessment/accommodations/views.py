@@ -665,7 +665,7 @@ class AccommodationsConfirm(views.AccommodationsListView):
             else:
                 messages.error(
                     request,
-                    "Errors were encountered when extending time limits." + ", ".join(str(q.get("time_limit_status")) for q in first_list)
+                    "Errors were encountered when extending time limits." + ", ".join(str(q) for q in first_list)
                 )
         if availabilities_status is False:
             messages.error(
