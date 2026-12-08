@@ -772,7 +772,7 @@ class AccommodationsCanvas(Canvas):
                         quiz["moderation_url"] = (f"{self.base_url}courses/{course_id}/assignments/{quiz["id"]}/moderation")
                     else:
                         logging.exception("Error extending quiz %s", quiz['id'])
-                        quiz["time_limit_status"] = "failure" + resp
+                        quiz["time_limit_status"] = "failure" + resp.text
                     status = False
                 else:
                     quiz["time_limit_status"] = "success"
