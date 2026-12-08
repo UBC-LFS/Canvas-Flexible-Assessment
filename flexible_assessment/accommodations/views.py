@@ -629,6 +629,8 @@ class AccommodationsConfirm(views.AccommodationsListView):
                 multiplier_student_groups, multiplier_quiz_groups, course_id
             )
         )
+        logger.info("Quiz group results after time extension:" + str(multiplier_quiz_groups_results), 
+                    extra={"course": course_id, "user": request.session["display_name"]})
         multiplier_quiz_groups_results, availabilities_status = (
             canvas.add_availabilities(
                 multiplier_student_groups,
@@ -638,6 +640,9 @@ class AccommodationsConfirm(views.AccommodationsListView):
                 course_id,
             )
         )
+
+        logger.info("Quiz group results after avail extension:" + str(multiplier_quiz_groups_results), 
+                    extra={"course": course_id, "user": request.session["display_name"]})
 
         if time_extension_status is False:
             first_list = next(iter(multiplier_quiz_groups_results.values()), [])
