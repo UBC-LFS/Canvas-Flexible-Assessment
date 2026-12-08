@@ -767,12 +767,12 @@ class AccommodationsCanvas(Canvas):
                 except Exception as e:
                     resp = e.response
                     logging.exception("Error extending quiz %s", quiz['id'])
-                    if (resp is not None and resp.status_code == 404 and "were not found" in resp.text):
+                    if (resp is not None and resp.status_code == 404 and "not participants" in resp.text):
                         logging.warning("Moderation page needs to be opened for quiz %s", quiz["id"])
                         quiz["time_limit_status"] = "new_quiz_moderation_bug"
                         quiz["moderation_url"] = (f"{self.base_url}courses/{course_id}/assignments/{quiz["id"]}/moderation")
                     else:
-                        quiz["time_limit_status"] = "failure" + resp.text
+                        quiz["time_limit_status"] = "failure" + "text: " + resp.text + " code: " + str(resp.status_code)
                     status = False
                 else:
                     quiz["time_limit_status"] = "success"
