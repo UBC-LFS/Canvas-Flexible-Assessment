@@ -772,7 +772,7 @@ class AccommodationsCanvas(Canvas):
                         quiz["time_limit_status"] = "new_quiz_moderation_bug"
                         quiz["moderation_url"] = (f"{self.base_url}courses/{course_id}/assignments/{quiz["id"]}/moderation")
                     else:
-                        quiz["time_limit_status"] = "failure" + "text: " + resp.text + " code: " + str(resp.status_code)
+                        quiz["time_limit_status"] = "failure" + " text: " + resp.text + " code: " + str(resp.status_code)
                     status = False
                 else:
                     quiz["time_limit_status"] = "success"

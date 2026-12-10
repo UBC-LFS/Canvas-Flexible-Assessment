@@ -645,8 +645,15 @@ class AccommodationsConfirm(views.AccommodationsListView):
                     extra={"course": course_id, "user": request.session["display_name"]})
 
         if time_extension_status is False:
-            first_list = next(iter(multiplier_quiz_groups_results.values()), [])
-            needs_moderation = [q for q in first_list if q.get("time_limit_status") == "new_quiz_moderation_bug"]
+            needs_moderation = [
+                q
+                for q in {
+                    q["id"]: q
+                    for quizzes in multiplier_quiz_groups_results.values()
+                    for q in quizzes
+                    if q.get("time_limit_status") == "new_quiz_moderation_bug"
+                }.values()
+            ]
             if needs_moderation:
                 quizzes = format_html_join(
                     "",
@@ -670,7 +677,7 @@ class AccommodationsConfirm(views.AccommodationsListView):
             else:
                 messages.error(
                     request,
-                    "Errors were encountered when extending time limits." + ", ".join(str(q) for q in first_list)
+                    "Errors were encountered when extending time limits."
                 )
         if availabilities_status is False:
             messages.error(
