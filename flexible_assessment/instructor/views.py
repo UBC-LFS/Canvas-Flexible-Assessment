@@ -1389,6 +1389,11 @@ class InstructorHelp(views.InstructorTemplateView):
             utils.update_students(request, course)
         return response
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["feedback_url"] = settings.FLEX_FEEDBACK_SURVEY_URL
+        return context
+
 
 def match_calendar_to_flex_dates(request, course_id):
     """
@@ -1489,6 +1494,7 @@ class FinalGradeShellView(views.InstructorTemplateView):
         course = models.Course.objects.get(pk=course_id)
         context["course"] = course
         context["canvas_domain"] = settings.CANVAS_DOMAIN
+        context["feedback_url"] = settings.FLEX_FEEDBACK_SURVEY_URL
 
         curr_key = self.request.session.get("current_table_key")
         saved = self.request.session.get(curr_key) if curr_key else ""

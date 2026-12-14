@@ -764,6 +764,7 @@ class AccommodationsSummary(views.AccommodationsListView):
         context["multiplier_quiz_groups_results"] = multiplier_quiz_groups_results
         context["selected_quizzes"] = selected_quizzes
         context["course"] = Course.objects.get(pk=self.kwargs["course_id"])
+        context["feedback_url"] = settings.ACCOMMODATIONS_FEEDBACK_SURVEY_URL
         return context
 
     def get(self, request, *args, **kwargs):
