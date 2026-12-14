@@ -253,3 +253,6 @@ LOGGING = {
 }
 
 TEAMSHARE_FOLDER = os.environ["TEAMSHARE_FOLDER_PATH"]
+
+ACCOMMODATIONS_FEEDBACK_SURVEY_URL = "https://ubc.ca1.qualtrics.com/jfe/form/SV_eF36F8H0PX5eYLA"
+FLEX_FEEDBACK_SURVEY_URL = "https://ubc.ca1.qualtrics.com/jfe/form/SV_5nfX6w6ycrwR4rA"
