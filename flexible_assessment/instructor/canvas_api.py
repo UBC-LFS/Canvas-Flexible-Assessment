@@ -232,7 +232,7 @@ class FlexCanvas(Canvas):
                                 group_weight: groupWeight
                                 grade_list: gradesConnection(first: $sub_first, after: $sub_after) {
                                     grades: nodes {
-                                        current_score: currentScore
+                                        current_score: unpostedCurrentScore
                                         enrollment {
                                             user {
                                                 user_id: _id
